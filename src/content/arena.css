@@ -163,8 +163,23 @@ html:not([data-cf-arena="disabled"]) .ttypography img[src*="latex"] {
   border-radius: 0 !important;
 }
 
-html:not([data-cf-arena="disabled"]) .user-black {
+html:not([data-cf-arena="disabled"]) .user-black,
+html:not([data-cf-arena="disabled"]) .user-admin {
   color: #cbd5e1 !important;
+}
+
+/* Keep authentic rank hues readable on dark obsidian */
+html:not([data-cf-arena="disabled"]) .user-blue {
+  color: #60a5fa !important;
+}
+
+html:not([data-cf-arena="disabled"]) .user-violet {
+  color: #c084fc !important;
+}
+
+/* Fix invisible black first letter of Legendary Grandmaster usernames on dark background */
+html:not([data-cf-arena="disabled"]) .legendary-user-first-letter {
+  color: #f8fafc !important;
 }
 
 html:not([data-cf-arena="disabled"]) .small,
@@ -392,6 +407,23 @@ html:not([data-cf-arena="disabled"]) .flot-text > div {
   color: var(--arena-text-muted) !important;
 }
 
+/* Fix white background behind Flot rating graph legend box */
+html:not([data-cf-arena="disabled"]) .legend > div {
+  background-color: color-mix(in srgb, var(--arena-surface) 90%, transparent) !important;
+  opacity: 0.92 !important;
+  border-radius: 6px !important;
+}
+
+html:not([data-cf-arena="disabled"]) .legend table,
+html:not([data-cf-arena="disabled"]) .legend td {
+  background-color: transparent !important;
+  color: var(--arena-text) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .legend td.legendColorBox > div {
+  border-color: var(--arena-border) !important;
+}
+
 /* Rank-Colored Activity Heatmap (SVG attribute fallbacks) */
 html:not([data-cf-arena="disabled"]) rect[fill="#ebedf0" i],
 html:not([data-cf-arena="disabled"]) rect[fill="#eeeeee" i],
@@ -493,6 +525,39 @@ html:not([data-cf-arena="disabled"]) .problem-statement .footnote,
 html:not([data-cf-arena="disabled"]) .problem-statement .note {
   border-color: var(--arena-border) !important;
   color: var(--arena-text-muted) !important;
+}
+
+/* Fix blinding white/light-blue blog spoiler boxes */
+html:not([data-cf-arena="disabled"]) .spoiler {
+  border-color: var(--arena-border) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .spoiler-title {
+  color: var(--arena-link) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .spoiler-content {
+  background-color: var(--arena-surface-elevated) !important;
+  border: 1px solid var(--arena-border) !important;
+  border-radius: 6px !important;
+  color: var(--arena-text) !important;
+}
+
+/* Comment editor (markItUp) polish */
+html:not([data-cf-arena="disabled"]) .markItUpHeader {
+  background-color: var(--arena-surface-elevated) !important;
+  border-bottom: 1px solid var(--arena-border) !important;
+  border-radius: 6px 6px 0 0;
+}
+
+html:not([data-cf-arena="disabled"]) .markItUpHeader ul li a {
+  filter: invert(0.85) hue-rotate(180deg);
+}
+
+html:not([data-cf-arena="disabled"]) .comment-table,
+html:not([data-cf-arena="disabled"]) .comment-content {
+  background-color: transparent !important;
+  color: var(--arena-text) !important;
 }
 
 html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests pre,

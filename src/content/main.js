@@ -175,6 +175,73 @@
     }
   }
 
+  let originalThemeColor = null;
+
+  function mixHex(baseHex, tintHex, weight) {
+    const parse = (hex) => {
+      const h = (hex || '').replace('#', '');
+      if (h.length !== 6) return [10, 12, 16];
+      return [
+        parseInt(h.slice(0, 2), 16),
+        parseInt(h.slice(2, 4), 16),
+        parseInt(h.slice(4, 6), 16),
+      ];
+    };
+    const [br, bg, bb] = parse(baseHex);
+    const [tr, tg, tb] = parse(tintHex);
+    const w = Math.max(0, Math.min(1, weight));
+    const r = Math.round(br * (1 - w) + tr * w);
+    const g = Math.round(bg * (1 - w) + tg * w);
+    const b = Math.round(bb * (1 - w) + tb * w);
+    return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+  }
+
+  function updateBrowserThemeColor(state, enabled) {
+    const head = document.head || document.documentElement;
+    if (!head) return;
+
+    let meta = document.querySelector('meta[name="theme-color"][data-cf-arena-theme="true"]');
+    const existing = document.querySelector('meta[name="theme-color"]:not([data-cf-arena-theme="true"])');
+
+    if (originalThemeColor === null && existing) {
+      originalThemeColor = existing.getAttribute('content') || '';
+    }
+
+    if (!enabled) {
+      if (meta) meta.remove();
+      if (existing && originalThemeColor) {
+        existing.setAttribute('content', originalThemeColor);
+      }
+      return;
+    }
+
+    const barColor = mixHex(
+      '#0a0c10',
+      state.primaryColor || '#64748b',
+      (state.intensity ?? 0.2) * 0.14
+    );
+
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'theme-color');
+      meta.setAttribute('data-cf-arena-theme', 'true');
+      head.appendChild(meta);
+    }
+    meta.setAttribute('content', barColor);
+    if (existing) {
+      existing.setAttribute('content', barColor);
+    }
+
+    let colorSchemeMeta = document.querySelector('meta[name="color-scheme"][data-cf-arena-scheme="true"]');
+    if (!colorSchemeMeta) {
+      colorSchemeMeta = document.createElement('meta');
+      colorSchemeMeta.setAttribute('name', 'color-scheme');
+      colorSchemeMeta.setAttribute('content', 'dark');
+      colorSchemeMeta.setAttribute('data-cf-arena-scheme', 'true');
+      head.appendChild(colorSchemeMeta);
+    }
+  }
+
   function saveSnapshot(state, settings) {
     try {
       const payload = {
@@ -215,6 +282,7 @@
     applyArenaAttributes(root, activeState, { enabled, contestMode });
     ensureProgressBar();
     updateFavicon(activeState, enabled);
+    updateBrowserThemeColor(activeState, enabled);
 
     // Persist only the user's own state (never preview or visitor) to localStorage snapshot
     if (currentUserState && currentUserState.rank) {
