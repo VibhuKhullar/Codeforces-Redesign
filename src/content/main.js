@@ -57,9 +57,40 @@
     return match ? decodeURIComponent(match[1]) : '';
   }
 
+  const RESERVED_BLOG_SEGMENTS = new Set([
+    'entry',
+    'recent',
+    'new',
+    'edit',
+    'favourites',
+    'favorites',
+    'comments',
+    'create',
+  ]);
+
   function getProfilePageHandle() {
-    const match = window.location.pathname.match(/^\/profile\/([^/?#]+)/);
-    return match ? decodeURIComponent(match[1]) : null;
+    const path = window.location.pathname;
+    const patterns = [
+      /^\/profile\/([^/?#]+)/,
+      /^\/submissions\/([^/?#]+)/,
+      /^\/teams\/with\/([^/?#]+)/,
+      /^\/groups\/with\/([^/?#]+)/,
+      /^\/contests\/with\/([^/?#]+)/,
+      /^\/contests\/writer\/([^/?#]+)/,
+      /^\/problemsetting\/with\/([^/?#]+)/,
+    ];
+    for (const re of patterns) {
+      const match = path.match(re);
+      if (match) return decodeURIComponent(match[1]);
+    }
+    const blogMatch = path.match(/^\/blog\/([^/?#]+)/);
+    if (blogMatch) {
+      const segment = decodeURIComponent(blogMatch[1]);
+      if (!RESERVED_BLOG_SEGMENTS.has(segment.toLowerCase())) {
+        return segment;
+      }
+    }
+    return null;
   }
 
   function parseProfileDomRating() {
@@ -316,11 +347,13 @@
       }
     });
 
-    const domParsed = parseProfileDomRating();
-    if (domParsed.found) {
-      currentVisitorState = getArenaState(domParsed.rating, false);
-      render();
-      return;
+    if (/^\/profile\/[^/?#]+/.test(window.location.pathname)) {
+      const domParsed = parseProfileDomRating();
+      if (domParsed.found) {
+        currentVisitorState = getArenaState(domParsed.rating, false);
+        render();
+        return;
+      }
     }
 
     const res = await sendMessage({ type: 'GET_VISITOR_USER', handle: profileHandle });
