@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "CF Arena",
+  "version": "1.0.0",
+  "description": "Transforms Codeforces into the visual identity of your current rank with 100-point sub-tier progression.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://codeforces.com/*",
+    "https://m1.codeforces.com/*",
+    "https://m2.codeforces.com/*",
+    "https://m3.codeforces.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codeforces.com/*",
+        "https://m1.codeforces.com/*",
+        "https://m2.codeforces.com/*",
+        "https://m3.codeforces.com/*"
+      ],
+      "css": [
+        "src/content/arena.css"
+      ],
+      "js": [
+        "src/utils/arena.js",
+        "src/content/bootstrap.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://codeforces.com/*",
+        "https://m1.codeforces.com/*",
+        "https://m2.codeforces.com/*",
+        "https://m3.codeforces.com/*"
+      ],
+      "js": [
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "CF Arena",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cf-arena@cf-arena.ext",
+      "strict_min_version": "121.0"
+    }
+  }
+}

@@ -1,0 +1,625 @@
+/* CF Arena — Dark Obsidian Rank Identity Theme (v2) */
+
+html:not([data-cf-arena="disabled"]) {
+  --arena-primary: #64748b;
+  --arena-next: #808080;
+  --arena-intensity: 0.20;
+  --arena-progress: 0%;
+
+  --arena-bg: color-mix(in srgb, var(--arena-primary) calc(var(--arena-intensity) * 4.5%), #0a0c10);
+  --arena-surface: color-mix(in srgb, var(--arena-primary) calc(var(--arena-intensity) * 5.5%), #11151b);
+  --arena-surface-elevated: color-mix(in srgb, var(--arena-primary) calc(var(--arena-intensity) * 9%), #171c24);
+  --arena-border: color-mix(in srgb, var(--arena-primary) calc(12% + var(--arena-intensity) * 14%), rgba(255, 255, 255, 0.08));
+  --arena-border-strong: color-mix(in srgb, var(--arena-primary) calc(28% + var(--arena-intensity) * 34%), transparent);
+  --arena-glow: 0 0 calc(28px * var(--arena-intensity)) color-mix(in srgb, var(--arena-primary) calc(var(--arena-intensity) * 26%), transparent);
+
+  /* Rank-colored heatmap ramp (empty + 4 intensity steps) */
+  --arena-heat-0: color-mix(in srgb, var(--arena-primary) 5%, #181d25);
+  --arena-heat-1: color-mix(in srgb, var(--arena-primary) 30%, #12161c);
+  --arena-heat-2: color-mix(in srgb, var(--arena-primary) 54%, #12161c);
+  --arena-heat-3: color-mix(in srgb, var(--arena-primary) 78%, #12161c);
+  --arena-heat-4: var(--arena-primary);
+
+  --arena-text: #e2e8f0;
+  --arena-text-muted: #94a3b8;
+  --arena-link: #7dd3fc;
+
+  color-scheme: dark;
+  background-color: var(--arena-bg) !important;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--arena-primary) 40%, #262e3a) #0d1015;
+}
+
+/* Clean, atmospheric background — no harsh full-page graph paper */
+html:not([data-cf-arena="disabled"]) body {
+  background-color: var(--arena-bg) !important;
+  background-image:
+    radial-gradient(
+      ellipse 70% 380px at 50% -40px,
+      color-mix(in srgb, var(--arena-primary) calc(14% + var(--arena-intensity) * 24%), transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 45% 220px at 50% 0px,
+      color-mix(in srgb, var(--arena-primary) calc(8% + var(--arena-intensity) * 16%), transparent),
+      transparent 70%
+    ) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 420px, 100% 240px !important;
+  background-attachment: scroll !important;
+  color: var(--arena-text) !important;
+}
+
+/* Subtle dark scrollbars */
+html:not([data-cf-arena="disabled"]) ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+html:not([data-cf-arena="disabled"]) ::-webkit-scrollbar-track {
+  background: #0d1015;
+  border-radius: 999px;
+}
+
+html:not([data-cf-arena="disabled"]) ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--arena-primary) 35%, #2a3342);
+  border-radius: 999px;
+}
+
+html:not([data-cf-arena="disabled"]) ::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--arena-primary) 60%, #3b4659);
+}
+
+/* Contest-Safe / Focus Mode: strip ambient glows and transitions */
+html[data-cf-contest-mode="true"] {
+  --arena-glow: none !important;
+}
+
+html[data-cf-contest-mode="true"] body {
+  background-image: none !important;
+}
+
+html.cf-arena-animated:not([data-cf-contest-mode="true"]):not([data-cf-arena="disabled"]) body,
+html.cf-arena-animated:not([data-cf-contest-mode="true"]):not([data-cf-arena="disabled"]) .roundbox,
+html.cf-arena-animated:not([data-cf-contest-mode="true"]):not([data-cf-arena="disabled"]) .menu-box,
+html.cf-arena-animated:not([data-cf-contest-mode="true"]):not([data-cf-arena="disabled"]) .datatable,
+html.cf-arena-animated:not([data-cf-contest-mode="true"]):not([data-cf-arena="disabled"]) rect {
+  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease, fill 300ms ease;
+}
+
+/* Top-Edge 100-pt Sub-Tier Progress Bar (slightly stronger so it reads on wide screens) */
+#cf-arena-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: var(--arena-progress);
+  z-index: 99999;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--arena-primary), var(--arena-next));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--arena-primary) 75%, transparent);
+  transition: width 250ms ease;
+}
+
+html[data-cf-arena="disabled"] #cf-arena-progress-bar,
+html[data-cf-rank="guest"] #cf-arena-progress-bar,
+html[data-cf-rank="unrated"] #cf-arena-progress-bar {
+  display: none !important;
+}
+
+/* Typography & Links */
+html:not([data-cf-arena="disabled"]) a:not(.rated-user):not(.button):not(.btn) {
+  color: var(--arena-link);
+}
+
+/* Fix dark contest title links inside sidebar roundbox headers */
+html:not([data-cf-arena="disabled"]) .sidebox th a,
+html:not([data-cf-arena="disabled"]) table.rtable th a,
+html:not([data-cf-arena="disabled"]) .sidebox .contest-name,
+html:not([data-cf-arena="disabled"]) .sidebox .contest-name a,
+html:not([data-cf-arena="disabled"]) #sidebar .rtable th a {
+  color: var(--arena-text) !important;
+  text-decoration: none;
+}
+
+html:not([data-cf-arena="disabled"]) .sidebox th a:hover,
+html:not([data-cf-arena="disabled"]) table.rtable th a:hover {
+  color: var(--arena-primary) !important;
+}
+
+/* Make MathJax / LaTeX formulas crisp and bright on dark background */
+html:not([data-cf-arena="disabled"]) .MathJax,
+html:not([data-cf-arena="disabled"]) .MathJax *,
+html:not([data-cf-arena="disabled"]) .MathJax_Display,
+html:not([data-cf-arena="disabled"]) .MathJax_Display *,
+html:not([data-cf-arena="disabled"]) .MathJax_CHTML,
+html:not([data-cf-arena="disabled"]) .MathJax_CHTML *,
+html:not([data-cf-arena="disabled"]) .mjx-chtml,
+html:not([data-cf-arena="disabled"]) .mjx-chtml *,
+html:not([data-cf-arena="disabled"]) .mjx-math,
+html:not([data-cf-arena="disabled"]) .mjx-math *,
+html:not([data-cf-arena="disabled"]) mjx-container,
+html:not([data-cf-arena="disabled"]) mjx-container *,
+html:not([data-cf-arena="disabled"]) .tex-span,
+html:not([data-cf-arena="disabled"]) .tex-span *,
+html:not([data-cf-arena="disabled"]) .tex-font-style-it,
+html:not([data-cf-arena="disabled"]) .tex-font-style-bf,
+html:not([data-cf-arena="disabled"]) .tex-font-style-tt {
+  color: #f1f5f9 !important;
+  background-color: transparent !important;
+}
+
+html:not([data-cf-arena="disabled"]) .MathJax_SVG svg,
+html:not([data-cf-arena="disabled"]) mjx-container svg {
+  color: #f1f5f9 !important;
+  fill: currentColor !important;
+}
+
+html:not([data-cf-arena="disabled"]) img.tex-formula,
+html:not([data-cf-arena="disabled"]) .ttypography img[src*="latex"] {
+  filter: invert(0.92) hue-rotate(180deg) !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+html:not([data-cf-arena="disabled"]) .user-black {
+  color: #cbd5e1 !important;
+}
+
+html:not([data-cf-arena="disabled"]) .small,
+html:not([data-cf-arena="disabled"]) .notice,
+html:not([data-cf-arena="disabled"]) .propertyLinks,
+html:not([data-cf-arena="disabled"]) .info,
+html:not([data-cf-arena="disabled"]) .meta {
+  color: var(--arena-text-muted);
+}
+
+/* Header & Logo Blending */
+html:not([data-cf-arena="disabled"]) #header {
+  background: transparent !important;
+  border-bottom: none !important;
+  padding-bottom: 10px;
+}
+
+html:not([data-cf-arena="disabled"]) #header a[href="/"] {
+  background: transparent !important;
+}
+
+html:not([data-cf-arena="disabled"]) #header a[href="/"] img,
+html:not([data-cf-arena="disabled"]) #header img[src*="codeforces"] {
+  filter: invert(0.92) hue-rotate(180deg) brightness(1.08);
+  mix-blend-mode: lighten;
+  border-radius: 6px;
+}
+
+/* Primary Menu Bar */
+html:not([data-cf-arena="disabled"]) .menu-box {
+  background-color: color-mix(in srgb, var(--arena-surface) 88%, transparent) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--arena-border-strong) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--arena-glow) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .menu-list li a {
+  color: var(--arena-text) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .menu-list li.current a,
+html:not([data-cf-arena="disabled"]) .menu-list li a:hover {
+  color: var(--arena-primary) !important;
+}
+
+/* Kill white search bar inside menu-box (Codeforces often omits type="text") */
+html:not([data-cf-arena="disabled"]) .menu-box input,
+html:not([data-cf-arena="disabled"]) #header input.search,
+html:not([data-cf-arena="disabled"]) input.search {
+  background-color: #0b0e14 !important;
+  color: var(--arena-text) !important;
+  border: 1px solid var(--arena-border) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  padding-left: 24px !important;
+}
+
+html:not([data-cf-arena="disabled"]) input.search::placeholder {
+  color: var(--arena-text-muted) !important;
+  opacity: 0.75;
+}
+
+html:not([data-cf-arena="disabled"]) input.search:focus {
+  border-color: var(--arena-primary) !important;
+  outline: none !important;
+}
+
+/* Second-Level Menu & LavaLamp Active Tab (kills the glaring white PROFILE pill) */
+html:not([data-cf-arena="disabled"]) .second-level-menu {
+  background: transparent !important;
+}
+
+html:not([data-cf-arena="disabled"]) .second-level-menu-list li a {
+  color: var(--arena-text-muted) !important;
+  background: transparent !important;
+  transition: color 150ms ease;
+}
+
+html:not([data-cf-arena="disabled"]) .second-level-menu-list li a:hover {
+  color: var(--arena-text) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .second-level-menu-list li.current a,
+html:not([data-cf-arena="disabled"]) .second-level-menu-list li.selectedLava a {
+  color: var(--arena-text) !important;
+  background: transparent !important;
+  font-weight: 700;
+}
+
+html:not([data-cf-arena="disabled"]) .second-level-menu-list li.backLava,
+html:not([data-cf-arena="disabled"]) .second-level-menu-list li.backLava .leftLava,
+html:not([data-cf-arena="disabled"]) .second-level-menu-list li.backLava .bottomLava,
+html:not([data-cf-arena="disabled"]) .second-level-menu-list li.backLava .cornerLava,
+html:not([data-cf-arena="disabled"]) .second-level-menu-list li.selectedLava {
+  background: var(--arena-surface-elevated) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html:not([data-cf-arena="disabled"]) .second-level-menu-list li.backLava {
+  border: 1px solid var(--arena-border-strong) !important;
+  border-bottom: 2px solid var(--arena-primary) !important;
+  border-radius: 6px !important;
+  box-sizing: border-box !important;
+}
+
+/* Visual Hierarchy: Calm default cards, rank glow ONLY on hero surfaces */
+html:not([data-cf-arena="disabled"]) .roundbox {
+  background-color: var(--arena-surface) !important;
+  border: 1px solid var(--arena-border) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  color: var(--arena-text) !important;
+}
+
+/* Hero Profile Card gets the signature rank border & glow */
+html:not([data-cf-arena="disabled"]) .userbox,
+html:not([data-cf-arena="disabled"]) .roundbox.userbox {
+  border-color: var(--arena-border-strong) !important;
+  box-shadow: var(--arena-glow) !important;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--arena-primary) calc(var(--arena-intensity) * 10%), #131820),
+    var(--arena-surface)
+  ) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .roundbox .lt,
+html:not([data-cf-arena="disabled"]) .roundbox .rt,
+html:not([data-cf-arena="disabled"]) .roundbox .lb,
+html:not([data-cf-arena="disabled"]) .roundbox .rb {
+  display: none !important;
+}
+
+html:not([data-cf-arena="disabled"]) .roundbox .titled,
+html:not([data-cf-arena="disabled"]) .roundbox .caption {
+  color: var(--arena-text) !important;
+  border-bottom: 1px solid var(--arena-border) !important;
+}
+
+/* Default Placeholder Avatars (kill glaring white silhouette squares) */
+html:not([data-cf-arena="disabled"]) img[src*="no-title"],
+html:not([data-cf-arena="disabled"]) img[src*="no-avatar"],
+html:not([data-cf-arena="disabled"]) img[src*="default_avatar"] {
+  filter: invert(0.88) hue-rotate(180deg) brightness(0.92) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+html:not([data-cf-arena="disabled"]) .userbox .title-photo,
+html:not([data-cf-arena="disabled"]) .title-photo div {
+  background: transparent !important;
+  border-color: var(--arena-border) !important;
+  border-radius: 10px !important;
+}
+
+html:not([data-cf-arena="disabled"]) .avatar img {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 6px;
+}
+
+/* Sidebar & Menu Boxes */
+html:not([data-cf-arena="disabled"]) .sidebar-menu ul li a {
+  color: var(--arena-text) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .sidebar-menu ul li:hover {
+  background-color: var(--arena-surface-elevated) !important;
+}
+
+/* Datatables & Tables */
+html:not([data-cf-arena="disabled"]) .datatable {
+  background-color: var(--arena-surface) !important;
+  border: 1px solid var(--arena-border) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+html:not([data-cf-arena="disabled"]) .datatable table,
+html:not([data-cf-arena="disabled"]) table.rtable,
+html:not([data-cf-arena="disabled"]) table.standings,
+html:not([data-cf-arena="disabled"]) table.status-frame-datatable {
+  background-color: var(--arena-surface) !important;
+  color: var(--arena-text) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .datatable th,
+html:not([data-cf-arena="disabled"]) table.rtable th,
+html:not([data-cf-arena="disabled"]) table.standings th,
+html:not([data-cf-arena="disabled"]) table.status-frame-datatable th {
+  background-color: var(--arena-surface-elevated) !important;
+  color: var(--arena-text) !important;
+  border-color: var(--arena-border) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .datatable td,
+html:not([data-cf-arena="disabled"]) table.rtable td,
+html:not([data-cf-arena="disabled"]) table.standings td,
+html:not([data-cf-arena="disabled"]) table.status-frame-datatable td {
+  background-color: transparent !important;
+  border-color: color-mix(in srgb, var(--arena-border) 55%, transparent) !important;
+  color: var(--arena-text) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .datatable tr.dark td,
+html:not([data-cf-arena="disabled"]) table.rtable tr.dark td {
+  background-color: color-mix(in srgb, var(--arena-primary) calc(var(--arena-intensity) * 3.5%), #141921) !important;
+}
+
+/* Rating Graph & Chart Integration */
+html:not([data-cf-arena="disabled"]) #placeholder canvas.flot-base,
+html:not([data-cf-arena="disabled"]) .graph-container canvas {
+  filter: brightness(0.86) saturate(0.80);
+  border-radius: 6px;
+}
+
+html:not([data-cf-arena="disabled"]) .tickLabel,
+html:not([data-cf-arena="disabled"]) .legendLabel,
+html:not([data-cf-arena="disabled"]) .flot-text,
+html:not([data-cf-arena="disabled"]) .flot-text > div {
+  color: var(--arena-text-muted) !important;
+}
+
+/* Rank-Colored Activity Heatmap (SVG attribute fallbacks) */
+html:not([data-cf-arena="disabled"]) rect[fill="#ebedf0" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#eeeeee" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#eee" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#ffffff" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#fff" i],
+html:not([data-cf-arena="disabled"]) rect[fill="white" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#f5f5f5" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#fafafa" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#e0e0e0" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#d9d9d9" i] {
+  fill: var(--arena-heat-0) !important;
+  stroke: rgba(255, 255, 255, 0.03) !important;
+}
+
+html:not([data-cf-arena="disabled"]) rect[fill="#9be9a8" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#c6e48b" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#d6e685" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#b7eb8f" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#80e080" i] {
+  fill: var(--arena-heat-1) !important;
+}
+
+html:not([data-cf-arena="disabled"]) rect[fill="#40c463" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#7bc96f" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#8cc665" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#73d13d" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#40c040" i] {
+  fill: var(--arena-heat-2) !important;
+}
+
+html:not([data-cf-arena="disabled"]) rect[fill="#30a14e" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#239a3b" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#44a340" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#389e0d" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#20a020" i] {
+  fill: var(--arena-heat-3) !important;
+}
+
+html:not([data-cf-arena="disabled"]) rect[fill="#216e39" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#196127" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#1e6823" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#0e4429" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#006d32" i],
+html:not([data-cf-arena="disabled"]) rect[fill="#108010" i] {
+  fill: var(--arena-heat-4) !important;
+}
+
+/* Dynamic JS-tagged heatmap cells (handles inline styles, canvas/SVG, and td/div heatmaps) */
+html:not([data-cf-arena="disabled"]) [data-cf-arena-heat="0"] {
+  fill: var(--arena-heat-0) !important;
+  background-color: var(--arena-heat-0) !important;
+  border-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+html:not([data-cf-arena="disabled"]) [data-cf-arena-heat="1"] {
+  fill: var(--arena-heat-1) !important;
+  background-color: var(--arena-heat-1) !important;
+}
+
+html:not([data-cf-arena="disabled"]) [data-cf-arena-heat="2"] {
+  fill: var(--arena-heat-2) !important;
+  background-color: var(--arena-heat-2) !important;
+}
+
+html:not([data-cf-arena="disabled"]) [data-cf-arena-heat="3"] {
+  fill: var(--arena-heat-3) !important;
+  background-color: var(--arena-heat-3) !important;
+}
+
+html:not([data-cf-arena="disabled"]) [data-cf-arena-heat="4"] {
+  fill: var(--arena-heat-4) !important;
+  background-color: var(--arena-heat-4) !important;
+}
+
+html:not([data-cf-arena="disabled"]) [data-cf-arena-chart-text="true"] {
+  fill: var(--arena-text-muted) !important;
+  color: var(--arena-text-muted) !important;
+}
+
+/* Fix SVG heatmap/chart dark text labels */
+html:not([data-cf-arena="disabled"]) svg text[fill="#000"],
+html:not([data-cf-arena="disabled"]) svg text[fill="#000000"],
+html:not([data-cf-arena="disabled"]) svg text[fill="#333"],
+html:not([data-cf-arena="disabled"]) svg text[fill="#333333"],
+html:not([data-cf-arena="disabled"]) svg text[fill="#555"],
+html:not([data-cf-arena="disabled"]) svg text[fill="#666"],
+html:not([data-cf-arena="disabled"]) svg text[fill="black"] {
+  fill: var(--arena-text-muted) !important;
+}
+
+/* Problem Statement & Typography */
+html:not([data-cf-arena="disabled"]) .problem-statement,
+html:not([data-cf-arena="disabled"]) .ttypography {
+  color: var(--arena-text) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .problem-statement .footnote,
+html:not([data-cf-arena="disabled"]) .problem-statement .note {
+  border-color: var(--arena-border) !important;
+  color: var(--arena-text-muted) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests pre,
+html:not([data-cf-arena="disabled"]) .ttypography pre,
+html:not([data-cf-arena="disabled"]) .ttypography code {
+  background-color: #0e1218 !important;
+  color: #e2e8f0 !important;
+  border-color: var(--arena-border) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests .input,
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests .output,
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests .sample-test {
+  border-color: var(--arena-border) !important;
+  background-color: transparent !important;
+}
+
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests .title {
+  background-color: var(--arena-surface-elevated) !important;
+  color: var(--arena-text) !important;
+  border-color: var(--arena-border) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests .input-output-copier {
+  color: var(--arena-text-muted) !important;
+  border-color: var(--arena-border) !important;
+  background-color: color-mix(in srgb, var(--arena-surface) 85%, transparent) !important;
+  border-radius: 4px;
+}
+
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests .input-output-copier:hover {
+  color: var(--arena-text) !important;
+  border-color: var(--arena-primary) !important;
+}
+
+/* Fix blinding white alternating test-case stripes in sample Input/Output */
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests pre .test-example-line {
+  background-color: transparent !important;
+  color: #e2e8f0 !important;
+  padding: 0 2px;
+}
+
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests pre .test-example-line-odd {
+  background-color: color-mix(in srgb, var(--arena-primary) 7%, #141922) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests pre .test-example-line-even {
+  background-color: transparent !important;
+}
+
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests pre .test-example-line:hover,
+html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests pre .test-example-line-hover {
+  background-color: color-mix(in srgb, var(--arena-primary) 22%, #1a2130) !important;
+}
+
+/* Problem Diagram Protection (keep transparent black-ink PNGs readable) */
+html:not([data-cf-arena="disabled"]) .ttypography img:not(.tex-formula):not([src*="latex"]) {
+  background: #f8fafc;
+  padding: 6px;
+  border-radius: 6px;
+}
+
+/* Forms, Inputs & Buttons */
+html:not([data-cf-arena="disabled"]) input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="range"]),
+html:not([data-cf-arena="disabled"]) textarea,
+html:not([data-cf-arena="disabled"]) select {
+  background-color: #0b0e14 !important;
+  color: var(--arena-text) !important;
+  border: 1px solid var(--arena-border) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+html:not([data-cf-arena="disabled"]) input[type="submit"],
+html:not([data-cf-arena="disabled"]) input[type="button"],
+html:not([data-cf-arena="disabled"]) button,
+html:not([data-cf-arena="disabled"]) .button {
+  background-color: var(--arena-surface-elevated) !important;
+  color: var(--arena-text) !important;
+  border: 1px solid var(--arena-border) !important;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+html:not([data-cf-arena="disabled"]) input[type="submit"]:hover,
+html:not([data-cf-arena="disabled"]) input[type="button"]:hover,
+html:not([data-cf-arena="disabled"]) button:hover,
+html:not([data-cf-arena="disabled"]) .button:hover {
+  border-color: var(--arena-primary) !important;
+}
+
+/* Footer & Bottom Links */
+html:not([data-cf-arena="disabled"]) #footer,
+html:not([data-cf-arena="disabled"]) .bottom-links {
+  background-color: var(--arena-surface) !important;
+  border-color: var(--arena-border) !important;
+  color: var(--arena-text-muted) !important;
+}
+
+/* Verdict Preservation (Critical Semantic Colors) */
+html:not([data-cf-arena="disabled"]) .verdict-accepted,
+html:not([data-cf-arena="disabled"]) span.verdict-accepted,
+html:not([data-cf-arena="disabled"]) .accepted-problem {
+  color: #22c55e !important;
+  font-weight: 700;
+}
+
+html:not([data-cf-arena="disabled"]) .verdict-rejected,
+html:not([data-cf-arena="disabled"]) span.verdict-rejected,
+html:not([data-cf-arena="disabled"]) .rejected-problem {
+  color: #ef4444 !important;
+  font-weight: 700;
+}
+
+html:not([data-cf-arena="disabled"]) .verdict-waiting,
+html:not([data-cf-arena="disabled"]) span.verdict-waiting {
+  color: #f59e0b !important;
+  font-weight: 600;
+}
+
+html:not([data-cf-arena="disabled"]) .verdict-format-judged,
+html:not([data-cf-arena="disabled"]) span.verdict-format-judged {
+  color: #94a3b8 !important;
+}
+
+html:not([data-cf-arena="disabled"]) .verdict-challenged,
+html:not([data-cf-arena="disabled"]) span.verdict-challenged {
+  color: #f97316 !important;
+  font-weight: 700;
+}

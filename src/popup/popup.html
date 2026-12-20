@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CF Arena</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-root" id="popupRoot">
+    <header class="popup-header">
+      <div class="brand">
+        <span class="brand-dot" id="brandDot"></span>
+        <div>
+          <h1>CF Arena</h1>
+          <span class="brand-sub">Visual Rank Identity</span>
+        </div>
+      </div>
+      <label class="switch" title="Enable or disable CF Arena">
+        <input type="checkbox" id="toggleEnabled" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="status-card" id="statusCard">
+      <div class="status-top">
+        <div>
+          <div class="handle-row">
+            <span class="handle-text" id="handleText">Guest</span>
+            <span class="preview-pill" id="previewPill" hidden>PREVIEW</span>
+          </div>
+          <div class="rank-line" id="rankLine">Guest · Tier I</div>
+        </div>
+        <div class="rating-badge" id="ratingBadge">—</div>
+      </div>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressLabel">0%</span>
+          <span id="milestoneLabel">Next: —</span>
+        </div>
+      </div>
+
+      <div class="error-banner" id="errorBanner" hidden></div>
+    </section>
+
+    <section class="panel">
+      <label class="field-label" for="manualHandleInput">Manual Handle (optional)</label>
+      <div class="handle-controls">
+        <input
+          type="text"
+          id="manualHandleInput"
+          placeholder="e.g. tourist"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" id="saveHandleBtn" class="btn btn-primary">Apply</button>
+        <button type="button" id="refreshBtn" class="btn" title="Force refresh from Codeforces API">↻</button>
+      </div>
+    </section>
+
+    <section class="panel toggles-panel">
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-title">Visitor Mode</div>
+          <div class="toggle-desc">Adapt aura when viewing other profiles</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleVisitor" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-title">Contest-Safe Mode</div>
+          <div class="toggle-desc">Disable patterns &amp; glows during focus</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggleContest" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-header">
+        <div>
+          <div class="toggle-title">Live Preview Sandbox</div>
+          <div class="toggle-desc" id="previewReadout">Drag to test any rank aura</div>
+        </div>
+        <button type="button" id="resetPreviewBtn" class="btn btn-small">Reset to My Rank</button>
+      </div>
+      <input
+        type="range"
+        id="previewSlider"
+        min="800"
+        max="3500"
+        step="10"
+        value="1600"
+      />
+      <div class="slider-ticks">
+        <span>800</span>
+        <span>1600</span>
+        <span>2400</span>
+        <span>3500</span>
+      </div>
+    </section>
+  </div>
+
+  <script src="../utils/arena.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
