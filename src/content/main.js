@@ -434,12 +434,47 @@
     }, 180);
   }
 
+  function expandCommentsBelowSidebar() {
+    if (!/^\/blog\/entry\//.test(window.location.pathname)) return;
+    const sidebar = document.getElementById('sidebar');
+    const commentsRoot = document.querySelector('#pageContent .comments');
+    if (!sidebar || !commentsRoot) return;
+
+    const sidebarRect = sidebar.getBoundingClientRect();
+    const sidebarBottomDoc = sidebarRect.bottom + window.scrollY;
+    const topLevelComments = commentsRoot.querySelectorAll('.comment');
+
+    topLevelComments.forEach((comment) => {
+      // Only expand top-level comment containers (not nested children inside an already-expanded comment)
+      if (comment.parentElement && comment.parentElement.closest('.comment')) {
+        comment.classList.remove('cf-arena-comment-wide');
+        return;
+      }
+      if (currentSettings.enabled === false) {
+        comment.classList.remove('cf-arena-comment-wide');
+        return;
+      }
+      const rect = comment.getBoundingClientRect();
+      const topDoc = rect.top + window.scrollY;
+      if (topDoc > sidebarBottomDoc + 18) {
+        comment.classList.add('cf-arena-comment-wide');
+      } else {
+        comment.classList.remove('cf-arena-comment-wide');
+      }
+    });
+  }
+
   function startHeatmapObserver() {
     recolorHeatmaps();
+    expandCommentsBelowSidebar();
+    window.addEventListener('resize', () => {
+      expandCommentsBelowSidebar();
+    }, { passive: true });
     const scope = document.getElementById('pageContent') || document.body;
     if (!scope || typeof MutationObserver === 'undefined') return;
     const observer = new MutationObserver(() => {
       scheduleHeatmapRecolor();
+      expandCommentsBelowSidebar();
     });
     observer.observe(scope, { childList: true, subtree: true });
   }

@@ -661,10 +661,29 @@ html:not([data-cf-arena="disabled"]) .comment-children {
   padding-left: 12px !important;
 }
 
-/* Comments heading & action link */
+/* Comments heading, "Show archived" checkbox & action links */
 html:not([data-cf-arena="disabled"]) .comments .comment-table-header,
-html:not([data-cf-arena="disabled"]) .comments > div:first-child {
+html:not([data-cf-arena="disabled"]) .comments > div:first-child,
+html:not([data-cf-arena="disabled"]) .comments label,
+html:not([data-cf-arena="disabled"]) label[for*="archived" i],
+html:not([data-cf-arena="disabled"]) .show-archived,
+html:not([data-cf-arena="disabled"]) .comment-filter {
   color: var(--arena-text) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .comments input[type="checkbox"] {
+  accent-color: var(--arena-primary) !important;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Expand blog comments below #sidebar to use the empty right column */
+html:not([data-cf-arena="disabled"]) .comment.cf-arena-comment-wide {
+  margin-right: -20em !important;
+}
+
+html:not([data-cf-arena="disabled"]) .comment.cf-arena-comment-wide > .comment-children .comment {
+  max-width: none !important;
 }
 
 html:not([data-cf-arena="disabled"]) .problem-statement .sample-tests pre,
