@@ -580,9 +580,90 @@ html:not([data-cf-arena="disabled"]) .markItUpHeader ul li a {
   filter: invert(0.85) hue-rotate(180deg);
 }
 
-html:not([data-cf-arena="disabled"]) .comment-table,
+/* Modern Comment Section — Replace 2005 dashed tables with sleek cards */
+html:not([data-cf-arena="disabled"]) .comment-table {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin-bottom: 10px !important;
+  background-color: var(--arena-surface) !important;
+  border: 1px solid var(--arena-border) !important;
+  border-radius: 10px !important;
+  color: var(--arena-text) !important;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+html:not([data-cf-arena="disabled"]) .comment-table:hover {
+  border-color: var(--arena-border-strong) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .comment-table.highlight-blue,
+html:not([data-cf-arena="disabled"]) .comment-table.highlight {
+  border: 1px solid var(--arena-border-strong) !important;
+  border-left: 3px solid var(--arena-primary) !important;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--arena-primary) 10%, var(--arena-surface)),
+    var(--arena-surface) 38%
+  ) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .comment-table td {
+  border: none !important;
+  background: transparent !important;
+  padding: 10px 12px !important;
+}
+
+html:not([data-cf-arena="disabled"]) .comment-table .left {
+  padding-right: 4px !important;
+}
+
+html:not([data-cf-arena="disabled"]) .comment-table .avatar img {
+  border-radius: 8px !important;
+  border: 1px solid var(--arena-border) !important;
+}
+
+/* Soften harsh bright orange/yellow OP badge behind blog author name */
+html:not([data-cf-arena="disabled"]) .comment-table .avatar .rated-user[style*="background"],
+html:not([data-cf-arena="disabled"]) .comment-table .comment-owner,
+html:not([data-cf-arena="disabled"]) .comment-owner {
+  border-radius: 4px !important;
+  padding: 1px 6px !important;
+  box-shadow: none !important;
+}
+
+html:not([data-cf-arena="disabled"]) .comment-table .info {
+  color: var(--arena-text-muted) !important;
+  font-size: 11px !important;
+  padding-bottom: 4px !important;
+}
+
+html:not([data-cf-arena="disabled"]) .comment-table .info a,
+html:not([data-cf-arena="disabled"]) .comment-table .comment-answer-link a {
+  color: var(--arena-text-muted) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .comment-table .info a:hover,
+html:not([data-cf-arena="disabled"]) .comment-table .comment-answer-link a:hover {
+  color: var(--arena-primary) !important;
+}
+
 html:not([data-cf-arena="disabled"]) .comment-content {
   background-color: transparent !important;
+  color: var(--arena-text) !important;
+  line-height: 1.55 !important;
+}
+
+/* Subtle thread guide line for nested comment replies */
+html:not([data-cf-arena="disabled"]) .comment-children {
+  border-left: 2px solid color-mix(in srgb, var(--arena-primary) 26%, transparent) !important;
+  margin-left: 16px !important;
+  padding-left: 12px !important;
+}
+
+/* Comments heading & action link */
+html:not([data-cf-arena="disabled"]) .comments .comment-table-header,
+html:not([data-cf-arena="disabled"]) .comments > div:first-child {
   color: var(--arena-text) !important;
 }
 
@@ -675,12 +756,98 @@ html:not([data-cf-arena="disabled"]) .button:hover {
   border-color: var(--arena-primary) !important;
 }
 
-/* Footer & Bottom Links */
-html:not([data-cf-arena="disabled"]) #footer,
-html:not([data-cf-arena="disabled"]) .bottom-links {
-  background-color: var(--arena-surface) !important;
-  border-color: var(--arena-border) !important;
+/* Footer — Elevated Rank-Themed Bookend (scoped strictly to #footer) */
+html:not([data-cf-arena="disabled"]) #footer {
+  position: relative;
+  margin-top: 28px !important;
+  padding: 20px 24px 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--arena-border) !important;
+  background:
+    radial-gradient(
+      ellipse 70% 140px at 50% 100%,
+      color-mix(in srgb, var(--arena-primary) calc(10% + var(--arena-intensity) * 18%), transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--arena-surface) 92%, transparent),
+      color-mix(in srgb, var(--arena-bg) 96%, transparent)
+    ) !important;
   color: var(--arena-text-muted) !important;
+  box-shadow: var(--arena-glow) !important;
+  overflow: hidden;
+  line-height: 1.65;
+}
+
+/* Keep sidebar .bottom-links ("Detailed ->", "View all ->") compact & clean */
+html:not([data-cf-arena="disabled"]) .bottom-links {
+  background-color: var(--arena-surface-elevated) !important;
+  border-top: 1px solid var(--arena-border) !important;
+  border-radius: 0 0 10px 10px !important;
+  padding: 7px 10px !important;
+  margin-top: 0 !important;
+  box-shadow: none !important;
+  color: var(--arena-text-muted) !important;
+}
+
+html:not([data-cf-arena="disabled"]) #footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--arena-primary), var(--arena-next), transparent);
+  opacity: 0.9;
+}
+
+html:not([data-cf-arena="disabled"]) #footer::after {
+  content: "CF ARENA";
+  display: inline-block;
+  margin-top: 12px;
+  padding: 3px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--arena-primary);
+  border: 1px solid var(--arena-border-strong);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--arena-primary) 10%, transparent);
+}
+
+html:not([data-cf-arena="disabled"]) #footer a {
+  color: var(--arena-link) !important;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+html:not([data-cf-arena="disabled"]) #footer a:hover {
+  color: var(--arena-primary) !important;
+}
+
+/* Cleanly frame the Supported-by Telegram badge at the bottom */
+html:not([data-cf-arena="disabled"]) #footer img,
+html:not([data-cf-arena="disabled"]) img[src*="telegram"] {
+  border-radius: 10px !important;
+  border: 1px solid var(--arena-border-strong) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+html:not([data-cf-arena="disabled"]) #footer img:hover,
+html:not([data-cf-arena="disabled"]) img[src*="telegram"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--arena-glow);
+}
+
+html[data-cf-contest-mode="true"] #footer {
+  box-shadow: none !important;
+  background: var(--arena-surface) !important;
+}
+
+html[data-cf-contest-mode="true"] #footer::before {
+  opacity: 0.35;
 }
 
 /* Verdict Preservation (Critical Semantic Colors) */
