@@ -187,7 +187,10 @@ html:not([data-cf-arena="disabled"]) .rated-user.user-violet {
 html:not([data-cf-arena="disabled"]) .legendary-user-first-letter,
 html:not([data-cf-arena="disabled"]) .user-legendary .legendary-user-first-letter,
 html:not([data-cf-arena="disabled"]) a.user-legendary > span:first-child,
-html:not([data-cf-arena="disabled"]) .rated-user.user-legendary span {
+html:not([data-cf-arena="disabled"]) .rated-user.user-legendary span,
+html:not([data-cf-arena="disabled"]) .user-legendary::first-letter,
+html:not([data-cf-arena="disabled"]) a.user-legendary::first-letter,
+html:not([data-cf-arena="disabled"]) .rated-user.user-legendary::first-letter {
   color: #f8fafc !important;
 }
 
@@ -545,6 +548,40 @@ html:not([data-cf-arena="disabled"]) svg text[fill="black"] {
 html:not([data-cf-arena="disabled"]) .problem-statement,
 html:not([data-cf-arena="disabled"]) .ttypography {
   color: var(--arena-text) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .ttypography h1,
+html:not([data-cf-arena="disabled"]) .ttypography h2,
+html:not([data-cf-arena="disabled"]) .ttypography h3,
+html:not([data-cf-arena="disabled"]) .ttypography h4,
+html:not([data-cf-arena="disabled"]) .ttypography h5,
+html:not([data-cf-arena="disabled"]) .ttypography h6 {
+  color: #f1f5f9 !important;
+  border-color: var(--arena-border) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .ttypography table {
+  border-collapse: collapse;
+  background-color: var(--arena-surface) !important;
+  border-color: var(--arena-border) !important;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+html:not([data-cf-arena="disabled"]) .ttypography table th {
+  background-color: var(--arena-surface-elevated) !important;
+  color: #f1f5f9 !important;
+  border-color: var(--arena-border) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .ttypography table td {
+  background-color: transparent !important;
+  color: var(--arena-text) !important;
+  border-color: var(--arena-border) !important;
+}
+
+html:not([data-cf-arena="disabled"]) .ttypography table tr:nth-child(even) td {
+  background-color: color-mix(in srgb, var(--arena-primary) 4%, #141921) !important;
 }
 
 html:not([data-cf-arena="disabled"]) .problem-statement .footnote,
