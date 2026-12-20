@@ -35,17 +35,17 @@ html:not([data-cf-arena="disabled"]) body {
   background-color: var(--arena-bg) !important;
   background-image:
     radial-gradient(
-      ellipse 70% 380px at 50% -40px,
-      color-mix(in srgb, var(--arena-primary) calc(14% + var(--arena-intensity) * 24%), transparent),
-      transparent 72%
+      ellipse 78% 420px at 50% -60px,
+      color-mix(in srgb, var(--arena-primary) calc(12% + var(--arena-intensity) * 20%), transparent),
+      transparent 75%
     ),
     radial-gradient(
-      ellipse 45% 220px at 50% 0px,
-      color-mix(in srgb, var(--arena-primary) calc(8% + var(--arena-intensity) * 16%), transparent),
-      transparent 70%
+      ellipse 48% 240px at 50% 0px,
+      color-mix(in srgb, var(--arena-primary) calc(6% + var(--arena-intensity) * 12%), transparent),
+      transparent 72%
     ) !important;
   background-repeat: no-repeat !important;
-  background-size: 100% 420px, 100% 240px !important;
+  background-size: 100% 480px, 100% 260px !important;
   background-attachment: scroll !important;
   color: var(--arena-text) !important;
 }
@@ -215,7 +215,7 @@ html:not([data-cf-arena="disabled"]) #header a[href="/"] {
 
 html:not([data-cf-arena="disabled"]) #header a[href="/"] img,
 html:not([data-cf-arena="disabled"]) #header img[src*="codeforces"] {
-  filter: invert(0.92) hue-rotate(180deg) brightness(1.08);
+  filter: invert(1) hue-rotate(180deg) contrast(1.12);
   mix-blend-mode: lighten;
   border-radius: 6px;
 }
@@ -309,16 +309,35 @@ html:not([data-cf-arena="disabled"]) .roundbox {
   color: var(--arena-text) !important;
 }
 
-/* Hero Profile Card gets the signature rank border & glow */
-html:not([data-cf-arena="disabled"]) .userbox,
+/* Hero Profile Card gets the signature rank border & glow, blended into the arena aura */
+html:not([data-cf-arena="disabled"]) .roundbox:has(.userbox),
 html:not([data-cf-arena="disabled"]) .roundbox.userbox {
-  border-color: var(--arena-border-strong) !important;
-  box-shadow: var(--arena-glow) !important;
+  border-color: color-mix(in srgb, var(--arena-primary) calc(18% + var(--arena-intensity) * 26%), rgba(255, 255, 255, 0.08)) !important;
+  box-shadow: 0 0 calc(32px * var(--arena-intensity)) color-mix(in srgb, var(--arena-primary) calc(var(--arena-intensity) * 18%), transparent) !important;
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--arena-primary) calc(var(--arena-intensity) * 10%), #131820),
-    var(--arena-surface)
+    color-mix(in srgb, var(--arena-primary) calc(var(--arena-intensity) * 8%), rgba(17, 21, 27, 0.72)),
+    color-mix(in srgb, var(--arena-surface) 88%, transparent)
   ) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Keep inner .userbox wrapper transparent so it never creates sharp seams inside the rounded .roundbox */
+html:not([data-cf-arena="disabled"]) .roundbox .userbox {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Keep small profile stat icons clean with no stray box/background */
+html:not([data-cf-arena="disabled"]) .userbox .info img,
+html:not([data-cf-arena="disabled"]) .userbox li img {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
 }
 
 html:not([data-cf-arena="disabled"]) .roundbox .lt,
