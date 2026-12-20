@@ -164,21 +164,30 @@ html:not([data-cf-arena="disabled"]) .ttypography img[src*="latex"] {
 }
 
 html:not([data-cf-arena="disabled"]) .user-black,
-html:not([data-cf-arena="disabled"]) .user-admin {
+html:not([data-cf-arena="disabled"]) .user-admin,
+html:not([data-cf-arena="disabled"]) a.user-black,
+html:not([data-cf-arena="disabled"]) a.user-admin {
   color: #cbd5e1 !important;
 }
 
 /* Keep authentic rank hues readable on dark obsidian */
-html:not([data-cf-arena="disabled"]) .user-blue {
+html:not([data-cf-arena="disabled"]) .user-blue,
+html:not([data-cf-arena="disabled"]) a.user-blue,
+html:not([data-cf-arena="disabled"]) .rated-user.user-blue {
   color: #60a5fa !important;
 }
 
-html:not([data-cf-arena="disabled"]) .user-violet {
+html:not([data-cf-arena="disabled"]) .user-violet,
+html:not([data-cf-arena="disabled"]) a.user-violet,
+html:not([data-cf-arena="disabled"]) .rated-user.user-violet {
   color: #c084fc !important;
 }
 
 /* Fix invisible black first letter of Legendary Grandmaster usernames on dark background */
-html:not([data-cf-arena="disabled"]) .legendary-user-first-letter {
+html:not([data-cf-arena="disabled"]) .legendary-user-first-letter,
+html:not([data-cf-arena="disabled"]) .user-legendary .legendary-user-first-letter,
+html:not([data-cf-arena="disabled"]) a.user-legendary > span:first-child,
+html:not([data-cf-arena="disabled"]) .rated-user.user-legendary span {
   color: #f8fafc !important;
 }
 
@@ -312,8 +321,25 @@ html:not([data-cf-arena="disabled"]) .roundbox.userbox {
 html:not([data-cf-arena="disabled"]) .roundbox .lt,
 html:not([data-cf-arena="disabled"]) .roundbox .rt,
 html:not([data-cf-arena="disabled"]) .roundbox .lb,
-html:not([data-cf-arena="disabled"]) .roundbox .rb {
+html:not([data-cf-arena="disabled"]) .roundbox .rb,
+html:not([data-cf-arena="disabled"]) .roundbox .roundbox-lt,
+html:not([data-cf-arena="disabled"]) .roundbox .roundbox-rt,
+html:not([data-cf-arena="disabled"]) .roundbox .roundbox-lb,
+html:not([data-cf-arena="disabled"]) .roundbox .roundbox-rb,
+html:not([data-cf-arena="disabled"]) .roundbox-lt,
+html:not([data-cf-arena="disabled"]) .roundbox-rt,
+html:not([data-cf-arena="disabled"]) .roundbox-lb,
+html:not([data-cf-arena="disabled"]) .roundbox-rb {
   display: none !important;
+}
+
+html:not([data-cf-arena="disabled"]) .roundbox.borderTopRound,
+html:not([data-cf-arena="disabled"]) .roundbox.borderBottomRound,
+html:not([data-cf-arena="disabled"]) .borderTopRound,
+html:not([data-cf-arena="disabled"]) .borderBottomRound,
+html:not([data-cf-arena="disabled"]) .roundbox[style*="border"] {
+  border-color: var(--arena-border) !important;
+  border-radius: 10px !important;
 }
 
 html:not([data-cf-arena="disabled"]) .roundbox .titled,
